@@ -3,7 +3,12 @@ import { format } from 'date-fns';
 import { getPossessionInfo } from '../../../../../Utils/possessionUtils';
 import { motion } from 'framer-motion';
 import './projectlayoutglobal.css';
-
+// floor api 
+// `import React, { useEffect, useState } from "react";
+// import { Swiper, SwiperSlide } from "swiper/react";`
+import "swiper/css";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
 // Performance Optimizations - Critical CSS Inlining + BFCache
 const CriticalCSS = () => (
   <style dangerouslySetInnerHTML={{
@@ -200,12 +205,14 @@ const AmenitiesSection = lazy(() => import('./projectAmenities'));
 const AboutBuilder = lazy(() => import('./projectbuilder'));
 const Gallery = lazy(() => import('./projectGallery'));
 const FloorPlan = lazy(() => import("./FloorPlan/FloorPlan"));
+const FloorPlanSlider = lazy(() => import("./FloorPlan/FloorPlanSlider"));
 const LocationSection = lazy(() => import('./ProjectLocation'));
 const VideoSection = lazy(() => import('../VideoSection'));
 const MasterPlan = lazy(() => import('./projectmasterplan'));
 const FAQSection = lazy(() => import('./projectfrequentlyask'));
 const RelatedProjects = lazy(() => import('./Relatedproject'));
 const FooterForm = lazy(() => import('./Projectfooter'));
+const FooterBottom = lazy(() => import('./Projectfooter/FooterBottom.desktop'));
 const StickyBrochureButton = lazy(() => import('../StickyBrochureButton'));
 const BrochureDownloadModal = lazy(() => import('../BrochureDownloadModal'));
 const SimpleNotification = lazy(() => import('../SimpleNotification'));
@@ -446,6 +453,42 @@ const ProjectLayout2 = () => {
   const [isMobile, setIsMobile] = useState(false);
   const { pUrl } = useParams();
   const navigate = useNavigate();
+  // floorplane for slider new code 
+  const [floorPlan,setFloorplan] = useState([]);
+// const [showForm, setShowForm] = useState(false);
+// const [callback, setCallback] = useState(null);
+
+// const handleShowForm = (cb) => {
+//   setCallback(() => cb);
+//   setShowForm(true);
+// };
+
+ 
+   
+  // useeffect for data feching for floor plan 
+  useEffect(()=>{
+    const fetchData = async ()=>{
+      const res = await fetch("https://api.100acress.com/project/projectsearch?builderName=Smartworld&limit=0");
+      const data = await res.json();
+      setFloorplan(data.data);
+
+    };
+    fetchData();
+  },[])
+  
+// floor plane api role 
+ // 🔁 Adjust this based on your API structure
+  // const images =
+  //   floorplan?.[0]?.floorPlans ||   // if floorPlans exist
+  //   floorplan?.[0]?.gallery ||     // or gallery
+  //   floorplan?.[0]?.images ||      // fallback
+  //   [];
+
+
+
+
+
+
 
   // Call performance optimizations hook
   usePerformanceOptimizations();
@@ -883,15 +926,88 @@ const ProjectLayout2 = () => {
       </div>
 
       {/* Floor Plans */}
-      <div className="project-floorplan-section project-section">
-        <FloorPlan 
-          floorPlans={projectViewDetails?.project_floorplan_Image || []} 
-          bhkDetails={projectViewDetails?.BhK_Details || []}
-          onShowCallback={handleShowCallback}
-          projectName={projectViewDetails?.projectName}
+      <Suspense fallback={<div className="h-96 bg-gray-200 animate-pulse rounded-lg"></div>}>
+        <FloorPlanSlider
+          floorPlans={projectViewDetails?.project_floorplan_Image || []}
+          projectTitle={projectViewDetails?.projectName || ""}
+          projectViewDetails={projectViewDetails}
         />
-      </div>
+      </Suspense>
 
+
+
+
+{/* 
+    // new code  */}
+      {/* <div style={{ padding: "40px" }}>
+  <Swiper
+    spaceBetween={20}
+    slidesPerView={3.5}
+    breakpoints={{
+      320: { slidesPerView: 1.2 },
+      768: { slidesPerView: 2.5 },
+      1024: { slidesPerView: 3.5 },
+    }}
+  >
+    {floorPlan?.map((item, index) => (
+      <SwiperSlide key={index}>
+        <img
+          src={item?.cdn_url || item?.url}
+          alt="floorplan"
+          style={{
+            width: "100%",
+            height: "220px",
+            objectFit: "cover",
+            borderRadius: "12px",
+            cursor: "pointer",
+          }}
+        />
+      </SwiperSlide>
+    ))}
+  </Swiper>
+</div>
+
+ */}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{/* 
+// this ending of code  */}
       {/* Location Section */}
       <div className="project-location-section project-section-alt">
         <LocationSection 
@@ -1055,15 +1171,75 @@ const ProjectLayout2 = () => {
       /> */}
       
       {/* FAQs */}
+      {/* // new code make faq and footer form in  flex */}
+    {/* <div className="flex flex-row justify-evenly item-centre">
       <div className="project-faq-section project-section-alt">
         <FAQSection 
           projectViewDetails={projectViewDetails} 
           onShowCallback={handleShowCallback}
         />
+        
       </div>
+      {/* // footer form  */}
+       {/* <div className="project-footer-section project-section">
+        <FooterForm 
+          builderName={projectViewDetails?.builderName}
+          projectViewDetails={projectViewDetails}
+          projectTitle={projectTitle}
+          location={location}
+        />
+      </div>  */}
 
-      {/* Footer Form */}
-      <div className="project-footer-section project-section">
+
+
+
+
+   {/* </div>   */}
+  {/* <div className="max-w-7xl mx-auto px-4">
+  <div className="flex flex-col md:flex-row items-start gap-6">
+    
+    <div className="w-full md:w-1/2">
+      <FAQSection 
+        projectViewDetails={projectViewDetails} 
+        onShowCallback={handleShowCallback}
+      />
+    </div>
+
+    <div className="w-full md:w-1/2">
+      <FooterForm 
+        builderName={projectViewDetails?.builderName}
+        projectViewDetails={projectViewDetails}
+        projectTitle={projectTitle}
+        location={location}
+      />
+    </div>
+
+  </div>
+</div> */}
+ {/* <div className="max-w-7xl mx-auto px-4">
+  <div className="flex flex-col md:flex-row items-start gap-6">
+    
+    
+    <div className="w-full md:w-1/2">
+      <FAQSection 
+        projectViewDetails={projectViewDetails} 
+        onShowCallback={handleShowCallback}
+      />
+    </div>
+
+  
+    <div className="w-full md:w-1/2 item-right">
+      <div className="sticky top-24 pt-50">
+
+
+         <motion.h2 
+                className="footer-form-desktop-title"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+              >
+                Enquire Now
+              </motion.h2>
         <FooterForm 
           builderName={projectViewDetails?.builderName}
           projectViewDetails={projectViewDetails}
@@ -1071,8 +1247,76 @@ const ProjectLayout2 = () => {
           location={location}
         />
       </div>
+    </div>
+
+  </div>
+</div>  */}
+<section className="project-faq-form-section">
+  <div className="project-faq-form-card">
+    <div className="project-faq-form-column faq-column">
+      <FAQSection 
+        projectViewDetails={projectViewDetails} 
+        onShowCallback={handleShowCallback}
+      />
+    </div>
+    <div className="project-faq-form-column form-column">
+      <Suspense fallback={<div className="loading-skeleton">Loading...</div>}>
+        <FooterForm 
+          projectViewDetails={projectViewDetails} 
+          projectTitle={projectViewDetails?.projectName || ""}
+        />
+      </Suspense>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
       
+      {/* <div className="project-faq-section project-section-alt">
+        <FAQSection 
+          projectViewDetails={projectViewDetails} 
+          onShowCallback={handleShowCallback}
+        />
+        
+      </div> */}
+
+      {/* Footer Form */}
+      {/* <div className="project-footer-section project-section">
+        <FooterForm 
+          builderName={projectViewDetails?.builderName}
+          projectViewDetails={projectViewDetails}
+          projectTitle={projectTitle}
+          location={location}
+        />
+      </div> */}
       
+      {/* Footer Bottom with Disclaimer and Copyright */}
+      <Suspense fallback={<div className="h-32 bg-gray-800"></div>}>
+        <FooterBottom 
+          projectViewDetails={projectViewDetails}
+          projectTitle={projectTitle}
+        />
+      </Suspense>
 
       {/* Sticky Brochure Download Button */}
       <StickyBrochureButton onDownloadClick={handleBrochureDownload} />

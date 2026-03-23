@@ -136,7 +136,7 @@
 /* Mobile main heading */
 .about-section-mobile-heading {
   color: #ffffff;
-  font-size: 1.5rem;
+  font-size: 1.2rem;
   line-height: 1.2;
   font-weight: 700;
   cursor: pointer;
@@ -145,7 +145,7 @@
 
 @media (min-width: 640px) {
   .about-section-mobile-heading {
-    font-size: 1.875rem;
+    font-size: 1.5rem;
   }
 }
 

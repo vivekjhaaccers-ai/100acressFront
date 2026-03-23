@@ -133,8 +133,8 @@ const RelatedProjectsDesktop = ({ builderName = "", currentProjectUrl = "", onSh
                   className="related-projects-desktop-card"
                   onClick={() => handleProjectClick(project)}
                 >
-                  <div className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 group">
-                    <div className="relative">
+                  <div className="bg-[#25526f] rounded-xl border border-yellow-400/30 overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 group h-full flex flex-col">
+                    <div className="relative flex-shrink-0">
                       <div className="w-full h-28 lg:h-32">
                         <img
                           src={project.thumbnailImage?.url || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1400&auto=format&fit=crop'}
@@ -146,28 +146,28 @@ const RelatedProjectsDesktop = ({ builderName = "", currentProjectUrl = "", onSh
                       </div>
                     </div>
 
-                    <div className="p-2">
-                      <div className="font-bold text-sm text-white mb-0 line-clamp-1">
+                    <div className="p-3 flex flex-col flex-grow">
+                      <h3 className="font-bold text-sm text-white mb-1 line-clamp-1">
                         {project.projectName}
-                      </div>
+                      </h3>
 
-                      <p className="text-xs text-gray-600 mb-1">
+                      <p className="text-xs text-white mb-2">
                         {project.type || 'Residential'}
                       </p>
 
-                      <div className="flex items-start mb-1">
+                      <div className="flex items-start mb-1 flex-grow">
                         <svg className="w-4 h-4 text-gray-400 mt-0.5 mr-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                         </svg>
-                        <p className="text-sm text-gray-500 line-clamp-2">
+                        <p className="text-sm text-white line-clamp-1">
                           {project.projectAddress || `${project.city}, ${project.state}`}
                         </p>
                       </div>
 
-                      <div className="bg-[#f5f5f5] rounded-lg py-0 px-0 mt-0 min-h-[24px] flex items-center">
+                      <div className="bg-[#f5f5f5] rounded-lg py-2 px-3 mt-1 flex-shrink-0">
                         <div className="flex justify-between items-center w-full">
-                          <div className="text-center flex mt-0 items-center justify-center flex-1 flex-col">
-                            <p className="text-xs text-[#222] mb-0 pt-2 font-bold">Launch Price</p>
+                          <div className="text-center flex items-center justify-center flex-1 flex-col">
+                            <p className="text-xs text-[#222] mb-0 font-bold">Price</p>
                             <p className="font-bold text-[#006169] text-sm">
                               {!project?.minPrice && !project?.maxPrice ? (
                                 <span>₹ Reveal Soon</span>
@@ -177,7 +177,9 @@ const RelatedProjectsDesktop = ({ builderName = "", currentProjectUrl = "", onSh
                                   {project.minPrice < 1 ? (
                                     <span>{(project.minPrice * 10000000).toLocaleString('en-IN')}</span>
                                   ) : (
-                                    <span>{parseFloat(project.minPrice).toFixed(2)} Cr</span>
+                                    <span>
+                                      {parseFloat(project.minPrice).toFixed(2)} {project.maxPrice ? `- ${parseFloat(project.maxPrice).toFixed(2)}` : ''} Cr
+                                    </span>
                                   )}
                                 </>
                               )}
@@ -187,7 +189,7 @@ const RelatedProjectsDesktop = ({ builderName = "", currentProjectUrl = "", onSh
                       </div>
                     </div>
 
-                    <div className="px-2 pb-2">
+                    <div className="px-3 pb-3 flex-shrink-0">
                       <button
                         onClick={(e) => {
                           e.stopPropagation();

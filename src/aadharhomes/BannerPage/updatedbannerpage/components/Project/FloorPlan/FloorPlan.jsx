@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import MobileFloorPlan from './mobileFloorPlan';
-import DesktopFloorPlan from './desktopFloorPlan';
+// import DesktopFloorPlan from './desktopFloorPlan';
+import FloorPlanSlider from  './desktopFloorPlan'
 
 const FloorPlan = ({ floorPlans = [], bhkDetails = [], onShowCallback = () => {}, projectName = '' }) => {
   const [isMobile, setIsMobile] = useState(false);
@@ -31,12 +32,13 @@ const FloorPlan = ({ floorPlans = [], bhkDetails = [], onShowCallback = () => {}
     />;
   }
 
-  return <DesktopFloorPlan 
-    floorPlans={floorPlans}
-    bhkDetails={bhkDetails}
-    onShowCallback={onShowCallback}
-    projectName={projectName}
-  />;
+  return <FloorPlanSlider/> 
+  // <DesktopFloorPlan 
+  //   floorPlans={floorPlans}
+  //   bhkDetails={bhkDetails}
+  //   onShowCallback={onShowCallback}
+  //   projectName={projectName}
+  // />;
 };
 
 export default FloorPlan;

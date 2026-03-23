@@ -88,21 +88,39 @@ const FAQSectionMobile = ({ projectViewDetails = {}, onShowCallback = () => {} }
           transition={{ duration: 0.6 }}
           className="faq-section-mobile-header"
         >
-          <motion.div 
-            className="faq-section-mobile-header-icon"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+          <motion.h2 
+            className="footer-form-desktop-title"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            style={{ textAlign: 'center', width: '100%', marginBottom: '16px' }}
           >
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </motion.div>
+            Enquire Now
+          </motion.h2>
+
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', marginBottom: '16px', gap: '12px' }}>
+            <motion.a
+              href="tel:+918527134491"
+              className="footer-form-desktop-call-link"
+              aria-label="Call +91 8527-134-491"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
+            >
+              <svg className="footer-form-desktop-call-icon-svg" fill="currentColor" viewBox="0 0 24 24" style={{ width: '24px', height: '24px' }}>
+                <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.55.57 1 1 0 011 1v3.61a1 1 0 01-.91 1A16 16 0 014 5.92 1 1 0 015 5h3.61a1 1 0 011 1 11.36 11.36 0 00.57 3.55 1 1 0 01-.24 1.01l-2.32 2.23z"/>
+              </svg>
+              <span className="footer-form-desktop-call-number">8527-134-491</span>
+            </motion.a>
+          </div>
+          
           <h2 className="faq-section-mobile-subtitle">
             FREQUENTLY ASKED QUESTIONS
           </h2>
+
           <h3 className="faq-section-mobile-title">
             Everything You Need to Know
-          </h3>
+          </h3>ß
           <div className="faq-section-mobile-accent-line"></div>
         </motion.div>
 

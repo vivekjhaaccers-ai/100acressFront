@@ -215,3 +215,521 @@ const DesktopFloorPlan = ({ floorPlans = [], bhkDetails = [], onShowCallback = (
 };
 
 export default DesktopFloorPlan;
+
+
+
+// second code 
+// "use client";
+
+// import React, { useEffect, useState } from "react";
+// import Slider from "react-slick";
+
+// import "slick-carousel/slick/slick.css";
+// import "slick-carousel/slick/slick-theme.css";
+
+// const FloorPlanSlider = () => {
+//   const [images, setImages] = useState([]);
+
+//   useEffect(() => {
+//     fetch(
+//       "https://api.100acress.com/project/projectsearch?builderName=Smartworld&limit=0"
+//     )
+//       .then((res) => res.json())
+//       .then((data) => {
+//         const projects = data?.data || [];
+
+//         // ✅ Extract ONLY floorplan images
+//         const floorImages = projects.flatMap((project) =>
+//           (project.project_floorplan_Image || []).map(
+//             (img) => img.cdn_url
+//           )
+//         );
+
+//         setImages(floorImages);
+//       })
+//       .catch((err) => console.error(err));
+//   }, []);
+
+//   const settings = {
+//     dots: true,
+//     infinite: true,
+//     speed: 500,
+//     slidesToShow: 3,
+//     slidesToScroll: 1,
+//     autoplay: true,
+//     arrows: true,
+//     responsive: [
+//       { breakpoint: 1024, settings: { slidesToShow: 2 } },
+//       { breakpoint: 600, settings: { slidesToShow: 1 } },
+//     ],
+//   };
+
+//   return (
+//     <div style={{ padding: "40px" }}>
+//       <h2 style={{ textAlign: "center", marginBottom: "20px" }}>
+//         Floor Plan Images
+//       </h2>
+
+//       <Slider {...settings}>
+//         {images.map((img, index) => (
+//           <div key={index} style={{ padding: "10px" }}>
+//             <img
+//               src={img}
+//               alt="floorplan"
+//               style={{
+//                 width: "100%",
+//                 height: "320px",
+//                 objectFit: "cover",
+//                 borderRadius: "12px",
+//               }}
+//             />
+//           </div>
+//         ))}
+//       </Slider>
+//     </div>
+//   );
+// };
+
+// export default FloorPlanSlider;
+// secode code ending 
+
+
+// third code starting 
+
+// "use client";
+
+// import React, { useEffect, useState } from "react";
+// import Slider from "react-slick";
+
+// import "slick-carousel/slick/slick.css";
+// import "slick-carousel/slick/slick-theme.css";
+
+// const FloorPlanSlider = () => {
+//   const [images, setImages] = useState([]);
+//   const [activeImage, setActiveImage] = useState(null);
+
+//   useEffect(() => {
+//     fetch(
+//       "https://api.100acress.com/project/projectsearch?builderName=Smartworld&limit=0"
+//     )
+//       .then((res) => res.json())
+//       .then((data) => {
+//         const projects = data?.data || [];
+
+//         const floorImages = projects.flatMap((project) =>
+//           (project.project_floorplan_Image || []).map(
+//             (img) => img.cdn_url
+//           )
+//         );
+
+//         setImages(floorImages);
+//       })
+//       .catch((err) => console.error(err));
+//   }, []);
+
+//   const settings = {
+//     dots: true,
+//     infinite: true,
+//     speed: 500,
+//     slidesToShow: 3,
+//     slidesToScroll: 1,
+//     autoplay: true,
+//     arrows: true,
+//     responsive: [
+//       { breakpoint: 1024, settings: { slidesToShow: 2 } },
+//       { breakpoint: 600, settings: { slidesToShow: 1 } },
+//     ],
+//   };
+
+//   return (
+//     <div style={{ padding: "40px" }}>
+//       <h2 style={{ textAlign: "center", marginBottom: "30px" }}>
+//         Architecture & Plans
+//       </h2>
+
+//       {/* ✅ Slider */}
+//       <Slider {...settings}>
+//         {images.map((img, index) => (
+//           <div key={index} style={{ padding: "10px" }}>
+            
+//             {/* CARD */}
+//             <div
+//               style={{
+//                 position: "relative",
+//                 borderRadius: "12px",
+//                 overflow: "hidden",
+//                 cursor: "pointer",
+//               }}
+//               onClick={() => setActiveImage(img)}
+//             >
+//               {/* BLUR IMAGE */}
+//               <img
+//                 src={img}
+//                 alt="floorplan"
+//                 style={{
+//                   width: "100%",
+//                   height: "320px",
+//                   objectFit: "cover",
+//                   filter: "blur(6px)",
+//                   transition: "0.3s",
+//                 }}
+//               />
+
+//               {/* OVERLAY */}
+//               <div
+//                 style={{
+//                   position: "absolute",
+//                   top: 0,
+//                   left: 0,
+//                   width: "100%",
+//                   height: "100%",
+//                   background: "rgba(0,0,0,0.4)",
+//                   display: "flex",
+//                   alignItems: "center",
+//                   justifyContent: "center",
+//                   color: "#fff",
+//                   fontSize: "18px",
+//                   fontWeight: "600",
+//                   letterSpacing: "1px",
+//                 }}
+//               >
+//                 VIEW PLAN
+//               </div>
+//             </div>
+//           </div>
+//         ))}
+//       </Slider>
+
+//       {/* ✅ MODAL POPUP */}
+//       {activeImage && (
+//         <div
+//           onClick={() => setActiveImage(null)}
+//           style={{
+//             position: "fixed",
+//             top: 0,
+//             left: 0,
+//             width: "100%",
+//             height: "100%",
+//             background: "rgba(0,0,0,0.8)",
+//             display: "flex",
+//             alignItems: "center",
+//             justifyContent: "center",
+//             zIndex: 999,
+//           }}
+//         >
+//           <img
+//             src={activeImage}
+//             alt="Full View"
+//             style={{
+//               maxWidth: "90%",
+//               maxHeight: "90%",
+//               borderRadius: "10px",
+//             }}
+//           />
+//         </div>
+//       )}
+//     </div>
+//   );
+// };
+
+// export default FloorPlanSlider;
+// third code ending 
+// fouth code starting 
+// "use client";
+
+// import React, { useEffect, useState } from "react";
+// import Slider from "react-slick";
+
+// import "slick-carousel/slick/slick.css";
+// import "slick-carousel/slick/slick-theme.css";
+
+// const FloorPlanSlider = () => {
+//   const [images, setImages] = useState([]);
+//   const [activeImage, setActiveImage] = useState(null);
+
+//   useEffect(() => {
+//     fetch(
+//       "https://api.100acress.com/project/projectsearch?builderName=Smartworld&limit=0"
+//     )
+//       .then((res) => res.json())
+//       .then((data) => {
+//         const projects = data?.data || [];
+
+//         const floorImages = projects.flatMap((project) =>
+//           (project.project_floorplan_Image || []).map(
+//             (img) => img.cdn_url
+//           )
+//         );
+
+//         setImages(floorImages);
+//       })
+//       .catch((err) => console.error(err));
+//   }, []);
+
+//   // ✅ UPDATED SLIDER SETTINGS
+//   const settings = {
+//     dots: false,
+//     infinite: true,
+//     speed: 800,
+//     slidesToShow: 4,
+//     slidesToScroll: 1,
+//     autoplay: true,
+//     autoplaySpeed: 2000,
+//     arrows: false,
+//     pauseOnHover: true,
+//     cssEase: "ease-in-out",
+//     responsive: [
+//       { breakpoint: 1200, settings: { slidesToShow: 3 } },
+//       { breakpoint: 768, settings: { slidesToShow: 2 } },
+//       { breakpoint: 500, settings: { slidesToShow: 1 } },
+//     ],
+//   };
+
+//   return (
+//     <div style={{ padding: "40px",  }}>
+//       <h2 style={{ textAlign: "center", marginBottom: "30px" }}>
+//         Floor Plan of SmartWorld Elie Saab Residences
+//       </h2>
+//      {/* <div className="w-24 h-1 bg-gradient-to-r from-amber-600 to-amber-400 rounded-full mx-auto mt-4 animate-pulse"></div> */}
+
+//       <Slider {...settings}>
+//         {images.map((img, index) => (
+//           <div key={index} style={{ padding: "10px" }}>
+            
+//             {/* ✅ VERTICAL CARD */}
+//             <div
+//               onClick={() => setActiveImage(img)}
+//               style={{
+//                 position: "relative",
+//                 borderRadius: "16px",
+//                 overflow: "hidden",
+//                 cursor: "pointer",
+//                 height: "420px", // 🔥 vertical height
+//                 background: "#000",
+//               }}
+//             >
+//               {/* IMAGE */}
+//               <img
+//                 src={img}
+//                 alt="floorplan"
+//                 style={{
+//                   width: "100%",
+//                   height: "100%",
+//                   objectFit: "cover",
+//                   filter: "blur(6px)",
+//                   transition: "0.4s",
+//                 }}
+//               />
+
+//               {/* OVERLAY */}
+//               <div
+//                 style={{
+//                   position: "absolute",
+//                   inset: 0,
+//                   background: "rgba(0,0,0,0.45)",
+//                   display: "flex",
+//                   alignItems: "center",
+//                   justifyContent: "center",
+//                   flexDirection: "column",
+//                   color: "#fff",
+//                 }}
+//               >
+//                 <p style={{ fontSize: "18px", fontWeight: "600" }}>
+//                   View Floor Plan
+//                 </p>
+//               </div>
+//             </div>
+//           </div>
+//         ))}
+//       </Slider>
+
+//       {/* ✅ MODAL */}
+//       {activeImage && (
+//         <div
+//           onClick={() => setActiveImage(null)}
+//           style={{
+//             position: "fixed",
+//             inset: 0,
+//             background: "rgba(0,0,0,0.85)",
+//             display: "flex",
+//             alignItems: "center",
+//             justifyContent: "center",
+//             zIndex: 999,
+//           }}
+//         >
+//           <img
+//             src={activeImage}
+//             alt="Full View"
+//             style={{
+//               maxWidth: "90%",
+//               maxHeight: "90%",
+//               borderRadius: "12px",
+//             }}
+//           />
+//         </div>
+//       )}
+//     </div>
+//   );
+// };
+
+// export default FloorPlanSlider;
+
+
+
+// new code 
+// "use client";
+
+// import React, { useEffect, useState } from "react";
+// import Slider from "react-slick";
+
+// import "slick-carousel/slick/slick.css";
+// import "slick-carousel/slick/slick-theme.css";
+
+// const FloorPlanSlider = ({ floorPlans = [], bhkDetails = [], onShowCallback = () => {}, projectName = ''})=>{
+//   const [images, setImages] = useState([]);
+//   const [isUnlocked, setIsUnlocked] = useState(false);
+//   const [showForm, setShowForm] = useState(false);
+
+//   // ✅ Load unlock state from localStorage
+//   useEffect(() => {
+//     const unlocked = localStorage.getItem("floorplan_unlocked");
+//     if (unlocked === "true") {
+//       setIsUnlocked(true);
+//     }
+//   }, []);
+
+//   useEffect(() => {
+//     fetch(
+//       "https://api.100acress.com/project/projectsearch?builderName=Smartworld&limit=0"
+//     )
+//       .then((res) => res.json())
+//       .then((data) => {
+//         const projects = data?.data || [];
+
+//         const floorImages = projects.flatMap((project) =>
+//           (project.project_floorplan_Image || []).map(
+//             (img) => img.cdn_url
+//           )
+//         );
+
+//         setImages(floorImages);
+//       })
+//       .catch((err) => console.error(err));
+//   }, []);
+
+//   // ✅ Slider Settings
+//   const settings = {
+//     infinite: true,
+//     speed: 800,
+//     slidesToShow: 4,
+//     autoplay: true,
+//     autoplaySpeed: 2000,
+//     arrows: false,
+//     responsive: [
+//       { breakpoint: 1200, settings: { slidesToShow: 3 } },
+//       { breakpoint: 768, settings: { slidesToShow: 2 } },
+//       { breakpoint: 500, settings: { slidesToShow: 1 } },
+//     ],
+//   };
+
+//   // ✅ Handle Form Submit
+//   const handleSubmit = (e) => {
+//     e.preventDefault();
+
+//     // 👉 here you can call API
+//     localStorage.setItem("floorplan_unlocked", "true");
+
+//     setIsUnlocked(true);
+//     setShowForm(false);
+//   };
+
+//   return (
+//     <div className="p-10 bg-gray-50">
+//       <h2 className="text-center text-2xl font-semibold mb-2">
+//         Floor Plan of SmartWorld Elie Saab Residences
+//       </h2>
+
+//       <div className="w-24 h-1 bg-gradient-to-r from-amber-600 to-amber-400 rounded-full mx-auto mt-4 animate-pulse"></div>
+
+//       {/* ✅ SLIDER */}
+//       <Slider {...settings}>
+//         {images.map((img, index) => (
+//           <div key={index} className="p-3">
+//             <div
+//               onClick={() => {
+//                 if (!isUnlocked) setShowForm(true);
+//               }}
+//               className="relative rounded-2xl overflow-hidden cursor-pointer h-[420px]"
+//             >
+//               {/* IMAGE */}
+//               <img
+//                 src={img}
+//                 alt="floorplan"
+//                 className={`w-full h-full object-cover transition duration-300 ${
+//                   isUnlocked ? "" : "blur-md"
+//                 }`}
+//               />
+
+//               {/* OVERLAY LOCK */}
+//               {!isUnlocked && (
+//                 <button  onClick={handleGetDetails}>
+
+                
+//                 <div className="absolute inset-0 bg-black/50 flex items-center justify-center text-white text-lg font-semibold">
+//                   View Floor Plan
+//                 </div>
+//                 </button>
+//               )}
+//             </div>
+//           </div>
+//         ))}
+//       </Slider>
+
+//       {/* ✅ FORM MODAL */}
+//        {showForm && (
+//         <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-[999]">
+//           <div className="bg-white p-6 rounded-xl w-[90%] max-w-md relative">
+            
+//             {/* CLOSE BUTTON */}
+//             <button
+//               onClick={() => setShowForm(false)}
+//               className="absolute top-2 right-3 text-xl"
+//             >
+//               ✕
+//             </button>
+
+//             <h3 className="text-xl font-semibold mb-4 text-center">
+//               Get Floor Plan Details
+//             </h3>
+
+//             <form onSubmit={handleSubmit} className="space-y-4">
+              
+//               <input
+//                 type="text"
+//                 placeholder="Your Name"
+//                 required
+//                 className="w-full border p-2 rounded"
+//               />
+
+//               <input
+//                 type="tel"
+//                 placeholder="Mobile Number"
+//                 required
+//                 className="w-full border p-2 rounded"
+//               />
+
+//               <button
+//                 type="submit"
+//                 className="w-full bg-amber-500 text-white py-2 rounded hover:bg-amber-600 transition"
+//               >
+//                 Submit & View
+//               </button>
+//             </form>
+//           </div>
+//         </div>
+//       )} 
+//     </div>
+//   );
+// };
+
+// export default FloorPlanSlider;

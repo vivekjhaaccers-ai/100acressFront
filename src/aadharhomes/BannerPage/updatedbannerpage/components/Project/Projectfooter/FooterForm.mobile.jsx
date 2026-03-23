@@ -112,14 +112,14 @@ const FooterFormMobile = ({ builderName = "Premium", projectViewDetails = {}, pr
             <span className="footer-form-mobile-trust-badge-text">Trusted by 10,000+ Customers</span>
           </motion.div>
           
-          <motion.h2 
+          {/* <motion.h2 
             className="footer-form-mobile-title"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             Enquire Now
-          </motion.h2>
+          </motion.h2> */}
         </motion.div>
 
         {/* Mobile Call Now Section */}
@@ -288,7 +288,19 @@ const FooterFormMobile = ({ builderName = "Premium", projectViewDetails = {}, pr
 
         {/* Copyright Section - Mobile */}
         <div className="footer-form-mobile-copyright-section">
+         
+          
+
+
+
+
+
+
+
+
+
           <div className="footer-form-mobile-copyright-content">
+            
             <p className="footer-form-mobile-copyright-text">
               Copyright © 2026. {projectViewDetails?.projectName || projectTitle || "100acress"}
             </p>

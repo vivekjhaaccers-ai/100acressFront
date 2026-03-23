@@ -57,6 +57,7 @@ const AboutSectionDesktop = ({ projectName, description, imageUrl, onShowCallbac
               className="about-section-heading"
             >
               {projectName || "Modern Living"}
+              
             </h3>
             {/* Animated gold underline */}
             <div className="about-section-underline" />
@@ -99,14 +100,6 @@ const AboutSectionDesktop = ({ projectName, description, imageUrl, onShowCallbac
                   </svg>
                   <span className="about-section-download-btn-text">Download Brochure</span>
                 </div>
-              </button>
-              
-              <button 
-                onClick={onShowCallback}
-                className="about-section-get-details"
-                aria-label={`Get details for ${projectName || 'this project'}`}
-              >
-                Get Details
               </button>
             </div>
           </div>

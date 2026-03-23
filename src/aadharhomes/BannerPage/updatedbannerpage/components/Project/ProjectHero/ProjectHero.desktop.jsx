@@ -55,8 +55,10 @@ const ProjectHeroDesktop = ({
             alt={`${projectTitle} in ${location}`}
             fetchpriority="high"
             loading="eager"
-            width="1973"
-            height="1100"
+            width="full"
+            height ="auto"
+
+            // height="1100"
             className="project-hero-background-image"
             crossOrigin="anonymous"
           />
