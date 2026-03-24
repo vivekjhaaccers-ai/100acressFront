@@ -17,9 +17,6 @@ const FooterBottomDesktop = ({ projectViewDetails = {}, projectTitle = "" }) => 
         </div>
       </div>
 
-      {/* White Divider Line */}
-      {/* <div className="footer-divider"></div> */}
-
       {/* Copyright Section */}
       <div className="footer-form-desktop-copyright-section">
         <div className="footer-form-desktop-copyright-content">

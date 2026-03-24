@@ -102,7 +102,7 @@ const FooterFormMobile = ({ builderName = "Premium", projectViewDetails = {}, pr
           transition={{ duration: 0.6 }}
           className="footer-form-mobile-header"
         >
-          <motion.div 
+          {/* <motion.div 
             className="footer-form-mobile-trust-badge"
             whileHover={{ scale: 1.05 }}
           >
@@ -110,7 +110,7 @@ const FooterFormMobile = ({ builderName = "Premium", projectViewDetails = {}, pr
               <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
             </svg>
             <span className="footer-form-mobile-trust-badge-text">Trusted by 10,000+ Customers</span>
-          </motion.div>
+          </motion.div> */}
           
           {/* <motion.h2 
             className="footer-form-mobile-title"
@@ -161,8 +161,8 @@ const FooterFormMobile = ({ builderName = "Premium", projectViewDetails = {}, pr
             className="footer-form-mobile-form-container"
             whileHover={{ scale: 1.01 }}
           >
-            <h3 className="footer-form-mobile-form-title">Get Property Details</h3>
-            
+            {/* <h3 className="footer-form-mobile-form-title">Get Property Details</h3> */}
+            <h3 className="footer-form-mobile-form-title">Enquire Now</h3>
             <form onSubmit={handleFormSubmit} className="footer-form-mobile-form">
               <div className="footer-form-mobile-form-fields">
                 <div className="footer-form-mobile-form-group">

@@ -88,7 +88,7 @@ const FAQSectionMobile = ({ projectViewDetails = {}, onShowCallback = () => {} }
           transition={{ duration: 0.6 }}
           className="faq-section-mobile-header"
         >
-          <motion.h2 
+          {/* <motion.h2 
             className="footer-form-desktop-title"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -96,9 +96,9 @@ const FAQSectionMobile = ({ projectViewDetails = {}, onShowCallback = () => {} }
             style={{ textAlign: 'center', width: '100%', marginBottom: '16px' }}
           >
             Enquire Now
-          </motion.h2>
+          </motion.h2> */}
 
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', marginBottom: '16px', gap: '12px' }}>
+          {/* <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', marginBottom: '16px', gap: '12px' }}>
             <motion.a
               href="tel:+918527134491"
               className="footer-form-desktop-call-link"
@@ -112,15 +112,15 @@ const FAQSectionMobile = ({ projectViewDetails = {}, onShowCallback = () => {} }
               </svg>
               <span className="footer-form-desktop-call-number">8527-134-491</span>
             </motion.a>
-          </div>
+          </div> */}
           
           <h2 className="faq-section-mobile-subtitle">
             FREQUENTLY ASKED QUESTIONS
           </h2>
 
-          <h3 className="faq-section-mobile-title">
+          {/* <h3 className="faq-section-mobile-title">
             Everything You Need to Know
-          </h3>ß
+          </h3> */}
           <div className="faq-section-mobile-accent-line"></div>
         </motion.div>
 

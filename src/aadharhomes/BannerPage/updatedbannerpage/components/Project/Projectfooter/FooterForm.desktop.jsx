@@ -5,7 +5,8 @@ import CountryCodeSelector from '../../../../../../Components/Actual_Components/
 import { motion } from 'framer-motion';
 import './FooterForm.desktop.css';
 
-const FooterFormDesktop = ({ builderName = "Premium", projectViewDetails = {}, projectTitle = "", location = "" }) => {
+const FooterFormDesktop = ({ builderName = "Premium", projectViewDetails = {}, projectTitle = "", location = "", layoutVariant = 'default' }) => {
+  const isCardLayout = layoutVariant === 'card';
   // Footer form state
   const [footerFormData, setFooterFormData] = useState({
     name: "",
@@ -91,13 +92,19 @@ const FooterFormDesktop = ({ builderName = "Premium", projectViewDetails = {}, p
   
   const { dialNumber, displayNumber } = getFooterPhoneNumbers();
 
+  const wrapperStyle = {
+    paddingTop: isCardLayout ? '0px' : '120px',
+    zIndex: 1,
+    position: 'relative'
+  };
+
   return (
-    <div className="footer-form-desktop" style={{ paddingTop: '120px', zIndex: 1, position: 'relative' }}>
+    <div className={`footer-form-desktop ${isCardLayout ? 'card-variant' : ''}`} style={wrapperStyle}>
       <div className="footer-form-desktop-content">
         <div className="footer-form-desktop-main-grid">
           
           {/* Left Side - Credible Text Content */}
-          <motion.div 
+          {/* <motion.div 
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
@@ -112,27 +119,27 @@ const FooterFormDesktop = ({ builderName = "Premium", projectViewDetails = {}, p
                   <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
                 </svg>
                 <span className="footer-form-desktop-trust-badge-text">Trusted by 10,000+ Customers</span>
-              </motion.div>
+              </motion.div> */}
               
-              <motion.h2 
+              {/* <motion.h2 
                 className="footer-form-desktop-title"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
                 Enquire Now
-              </motion.h2>
+              </motion.h2> */}
               
-            </div>
+            {/* </div> */}
 
             {/* Call Now Section - Desktop */}
-            <motion.div 
+            {/* <motion.div 
               className="footer-form-desktop-call-section"
               whileHover={{ scale: 1.02 }}
               transition={{ duration: 0.3 }}
-            >
-              <div className="footer-form-desktop-call-content">
-                <motion.div 
+            > */}
+              {/* <div className="footer-form-desktop-call-content"> */}
+                {/* <motion.div 
                   className="footer-form-desktop-call-icon-container"
                   whileHover={{ scale: 1.1, rotate: 5 }}
                 >
@@ -141,8 +148,8 @@ const FooterFormDesktop = ({ builderName = "Premium", projectViewDetails = {}, p
                       <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.55.57 1 1 0 011 1v3.61a1 1 0 01-.91 1A16 16 0 014 5.92 1 1 0 015 5h3.61a1 1 0 011 1 11.36 11.36 0 00.57 3.55 1 1 0 01-.24 1.01l-2.32 2.23z"/>
                     </svg>
                   </div>
-                </motion.div>
-                <motion.a
+                </motion.div> */}
+                {/* <motion.a
                   href={`tel:+91${dialNumber}`}
                   className="footer-form-desktop-call-link"
                   aria-label={`Call +91${displayNumber}`}
@@ -150,12 +157,12 @@ const FooterFormDesktop = ({ builderName = "Premium", projectViewDetails = {}, p
                   whileTap={{ scale: 0.95 }}
                 >
                   <span className="footer-form-desktop-call-number">{displayNumber.replace('+91 ', '')}</span>
-                </motion.a>
-              </div>
-            </motion.div>
+                </motion.a> */}
+              {/* </div>
+            </motion.div> */}
 
             {/* Trust Indicators - Desktop */}
-            <div className="footer-form-desktop-trust-indicators">
+            {/* <div className="footer-form-desktop-trust-indicators">
               {[
                 {
                   icon: "M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z",
@@ -201,8 +208,8 @@ const FooterFormDesktop = ({ builderName = "Premium", projectViewDetails = {}, p
                   </div>
                 </motion.div>
               ))}
-            </div>
-          </motion.div>
+            </div> */}
+          {/* </motion.div> */}
 
           {/* Right Side - Form */}
           <motion.div 
@@ -211,12 +218,32 @@ const FooterFormDesktop = ({ builderName = "Premium", projectViewDetails = {}, p
             transition={{ duration: 0.8, delay: 0.2 }}
             className="footer-form-desktop-right-content"
           >
+            <motion.h2 
+              className="footer-form-desktop-title-a"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              Enquire Now
+            </motion.h2>
+            
+            {/* <motion.a
+              href={`tel:+91${dialNumber}`}
+              className="footer-form-desktop-call-link"
+              aria-label={`Call +91${displayNumber}`}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <svg className="footer-form-desktop-call-icon-svg" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.55.57 1 1 0 011 1v3.61a1 1 0 01-.91 1A16 16 0 014 5.92 1 1 0 015 5h3.61a1 1 0 011 1 11.36 11.36 0 00.57 3.55 1 1 0 01-.24 1.01l-2.32 2.23z"/>
+              </svg>
+              <span className="footer-form-desktop-call-number">{displayNumber.replace('+91 ', '')}</span>
+            </motion.a> */}
+            
             <motion.div 
               className="footer-form-desktop-form-container"
               whileHover={{ scale: 1.02 }}
             >
-              <h3 className="footer-form-desktop-form-title">Get Property Details</h3>
-              
               <form onSubmit={handleFormSubmit} className="footer-form-desktop-form">
                 <div className="footer-form-desktop-form-group">
                   <label className="footer-form-desktop-form-label">Your Name</label>
@@ -273,36 +300,7 @@ const FooterFormDesktop = ({ builderName = "Premium", projectViewDetails = {}, p
           </motion.div>
         </div>
 
-        {/* Disclaimer Section */}
-        <div className="footer-form-desktop-disclaimer-section">
-          <div className="footer-form-desktop-disclaimer-container">
-            <div className="footer-form-desktop-disclaimer-content">
-              <h4 className="footer-form-desktop-disclaimer-title">Disclaimer</h4>
-              <p className="footer-form-desktop-disclaimer-text">
-                The information provided on this project page is shared only for general awareness and user understanding. It does not represent any offer, commitment, warranty, or endorsement. Project details are gathered from publicly available sources such as State RERA websites, official builder portals, and documents shared by authorized channel partners, including brochures, price lists, and payment plans. The platform presents this information in a simplified format to help users with research and comparison. It does not own or control the content. Buyers are strongly advised to verify all project details, approvals, pricing, and terms directly with the builder or promoter before making any purchase decision.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Copyright Section */}
-        <div className="footer-form-desktop-copyright-section">
-          <div className="footer-form-desktop-copyright-content">
-            <p className="footer-form-desktop-copyright-text">
-              Copyright 2026. {projectViewDetails?.projectName || projectTitle || "100acress"}
-              <span className="footer-form-desktop-copyright-separator">|</span>
-              <a href="/" className="footer-form-desktop-copyright-link">Home</a>
-              <span className="footer-form-desktop-copyright-separator">|</span>
-              <a href="/privacy-policy/" className="footer-form-desktop-copyright-link">Privacy Policy</a>
-              <span className="footer-form-desktop-copyright-separator">|</span>
-              <a href="/terms-and-conditions/" className="footer-form-desktop-copyright-link">Terms & Conditions</a>
-              <span className="footer-form-desktop-copyright-separator">|</span>
-              <a href="/disclaimer/" className="footer-form-desktop-copyright-link">Disclaimer</a>
-              <span className="footer-form-desktop-copyright-separator">|</span>
-              <a href="/blog/" className="footer-form-desktop-copyright-link">Blog</a>
-            </p>
-          </div>
-        </div>
+      
       </div>
     </div>
   );

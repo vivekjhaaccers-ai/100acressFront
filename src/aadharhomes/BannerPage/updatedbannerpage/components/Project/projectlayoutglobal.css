@@ -219,18 +219,8 @@
 .project-faq-form-card {
   display: flex;
   gap: 3.5rem;
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(20, 30, 50, 0.88) 100%);
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  border-radius: 2.5rem;
-  padding: 3.5rem;
-  box-shadow: 
-    0 25px 80px rgba(0, 0, 0, 0.4),
-    0 0 1px rgba(148, 163, 184, 0.3) inset,
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(20px);
-  overflow: visible;
-  position: relative;
-  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  align-items: flex-start;
+  width: 100%;
 }
 
 .project-faq-form-column {
@@ -239,16 +229,29 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
+  align-items: stretch;
 }
 
 .project-faq-form-column.faq-column {
-  width: 100%;
+  width: 50%;
+  flex: 0 0 50%;
+}
+
+.project-faq-form-column.faq-column h2 {
+  margin-top: 0;
 }
 
 .project-faq-form-column.form-column {
+  width: 50%;
+  flex: 0 0 50%;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
+  align-items: stretch;
+}
+
+.project-faq-form-column.form-column h2 {
+  margin-top: 0;
 }
 
 @media (max-width: 1024px) {
@@ -257,9 +260,13 @@
   }
 
   .project-faq-form-card {
-    padding: 3rem;
-    flex-direction: column;
     gap: 2.5rem;
+  }
+
+  .project-faq-form-column.faq-column,
+  .project-faq-form-column.form-column {
+    width: 100%;
+    flex: 0 0 50%;
   }
 }
 
@@ -269,10 +276,14 @@
   }
 
   .project-faq-form-card {
-    padding: 2rem;
-    border-radius: 1.75rem;
     flex-direction: column;
     gap: 2rem;
+  }
+
+  .project-faq-form-column.faq-column,
+  .project-faq-form-column.form-column {
+    width: 100%;
+    flex: 1;
   }
 }
 
@@ -282,9 +293,13 @@
   }
 
   .project-faq-form-card {
-    padding: 1.5rem;
-    border-radius: 1.5rem;
     flex-direction: column;
     gap: 1.5rem;
+  }
+
+  .project-faq-form-column.faq-column,
+  .project-faq-form-column.form-column {
+    width: 100%;
+    flex: 1;
   }
 }

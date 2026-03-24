@@ -162,7 +162,7 @@
 }
 
 /* Main title */
-.footer-form-desktop-title {
+.footer-form-desktop-title-a {
   color: #fbbf24;
   font-size: 0.875rem;
   font-weight: 600;
@@ -170,9 +170,9 @@
   letter-spacing: 0.3em;
   margin-top: 0;
   margin-bottom: 0.5rem;
-  padding-left: 30px;
-  border: none;
   padding: 0;
+  border: none;
+  line-height: 1.2;
 }
 
 /* Call section */

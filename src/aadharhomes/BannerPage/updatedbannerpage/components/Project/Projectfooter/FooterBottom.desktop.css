@@ -1,26 +1,30 @@
 /* Footer Bottom Component Styles */
 
 /* Footer bottom wrapper */
-.footer-bottom-wrapper {
-  padding: 2rem 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* WHITE LINE */
-.footer-divider {
-  width: 100%;
-  height: 1px;
-  background-color: #fff;
-  opacity: 0.2; /* soft line like modern UI */
-  margin-bottom: 8px;
+/* .footer-bottom-wrapper {
+  
+  padding-right: 400px;
+} */
+ /* .footer-bottom-wrapper {
+  margin-right: 400px;
+} */
+ .footer-bottom-wrapper {
+  /* margin-right: auto; */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-left: 400px;
+  padding-right: 500px;
+  margin-left: 400px;
 }
 
 /* Disclaimer */
-.footer-form-desktop-disclaimer-section {
-  padding: 0 20px;
-  text-align: center;
+/* .footer-form-desktop-disclaimer-section {
+  padding: 2rem 20px;
+  text-align: left;
   max-width: 80rem;
   margin: 0 auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .footer-form-desktop-disclaimer-container {
@@ -28,42 +32,99 @@
 }
 
 .footer-form-desktop-disclaimer-content {
-  padding: 0.5rem 0 0 0;
+  padding: 0;
 }
 
 .footer-form-desktop-disclaimer-title {
   color: #fff;
   font-size: 16px;
-  margin-bottom: 10px;
+  margin-bottom: 0.5rem;
   font-weight: 600;
+  text-align: left;
 }
 
 .footer-form-desktop-disclaimer-text {
   color: #ccc;
+  font-size: 13px;s
+  line-height: 1.6;
+  margin: 0;
+  text-align: left;
+} */
+
+/* .footer-form-desktop-disclaimer-content {
+  display: block !important;
+  width: 100%;
+  text-align: left !important;
+  padding: 0 10px;
+}
+
+.footer-form-desktop-disclaimer-title {
+  display: block !important;
+  /* width: 100%; */
+  /* padding-left: 460px;
+  padding-bottom: 10px;
+  padding-top: 10px;
+  text-align: left !important;
+  margin: 0 0 6px 0 !important;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer-form-desktop-disclaimer-text {
+  display: block !important;
+  width: 100%;
+  text-align: left !important;
+  margin: 0;
   font-size: 13px;
   line-height: 1.6;
-  max-width: 900px;
-  margin: 0 auto;
+  color: #ccc; */
+/* }  */
+.footer-form-desktop-disclaimer-content {
+  width: 100%;
+  text-align: left;
+  padding: 0 10px;
+}
+
+.footer-form-desktop-disclaimer-title {
+  margin: 0 0 6px 0;
+  padding: 10px 0;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer-form-desktop-disclaimer-text {
+  width: 100%;
+  text-align: left;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #ccc;
 }
 
 /* Copyright */
 .footer-form-desktop-copyright-section {
-  margin-top: 20px;
-  padding: 1rem 20px 20px 20px;
-  text-align: center;
-  max-width: 80rem;
-  margin-left: auto;
-  margin-right: auto;
+  margin-top: 1.5rem;
+  padding: 10px 0;
+  text-align: left;
+  width: 100%;
 }
 
 .footer-form-desktop-copyright-content {
-  padding: 0;
+  width: 100%;
+  text-align: left;
+  padding: 0 10px;
 }
 
 .footer-form-desktop-copyright-text {
   color: #aaa;
   font-size: 13px;
   margin: 0;
+  line-height: 1.6;
 }
 
 .footer-form-desktop-copyright-link {
